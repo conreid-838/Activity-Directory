@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "monarch-money": {
+      "command": "/home/user/Activity-Directory/monarch-mcp-server/.venv/bin/python",
+      "args": [
+        "-m",
+        "monarch_mcp_server.server"
+      ],
+      "cwd": "/home/user/Activity-Directory/monarch-mcp-server",
+      "env": {}
+    }
+  }
+}
