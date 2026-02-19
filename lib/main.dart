@@ -4,6 +4,7 @@ import 'providers/activities_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/location_selection_screen.dart';
 import 'screens/landing_page.dart';
+import 'screens/edgego_landing_page.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -28,6 +29,7 @@ class KidsListApp extends StatelessWidget {
                 isInitialSetup: false,
               ),
           '/landing': (context) => const LandingPage(),
+          '/edgego': (context) => const EdgeGoLandingPage(),
         },
       ),
     );
