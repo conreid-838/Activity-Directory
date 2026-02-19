@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdgeGo — Go-to-Market OS</title>
+  <meta name="description" content="EdgeGo is a sales + service system that captures leads, automates follow-up, and keeps your pipeline moving.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ─────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #0F1B2D;
+      background: #fff;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    /* ── Colors (CSS custom properties) ───────── */
+    :root {
+      --navy: #0F1B2D;
+      --slate: #1E3A5F;
+      --amber: #E8913A;
+      --teal: #2ABFBF;
+      --white: #FFFFFF;
+      --surface: #F7F8FA;
+      --text-primary: #0F1B2D;
+      --text-secondary: #5A6A7E;
+      --text-muted: #8E99A8;
+      --border: #E2E6EC;
+      --starter-blue: #3B82F6;
+      --growth-amber: #E8913A;
+      --scale-teal: #0EA5E9;
+      --footer-bg: #0A1420;
+    }
+
+    /* ── Utility ──────────────────────────────── */
+    .container { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .btn-primary { background: var(--amber); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 24px;
+    }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      width: auto;
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .arrow { margin-left: 8px; font-size: 18px; }
+
+    /* ── NAV ──────────────────────────────────── */
+    .nav {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background: #fff;
+    }
+    .nav-logo {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--amber), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 20px;
+    }
+    .nav-brand {
+      margin-left: 10px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+    .nav-spacer { flex: 1; }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, var(--navy), var(--slate));
+      padding: 48px 24px 56px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -60px;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,145,58,0.15), transparent);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(42,191,191,0.12), transparent);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .hero .badge {
+      background: rgba(232,145,58,0.15);
+      color: var(--amber);
+      border: 1px solid rgba(232,145,58,0.4);
+    }
+    .hero h1 {
+      margin-top: 24px;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      margin-top: 20px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.75);
+    }
+    .hero-buttons { margin-top: 36px; }
+    .hero-buttons .btn + .btn { margin-top: 12px; }
+    .hero-trust {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── SOCIAL PROOF ─────────────────────────── */
+    .social-proof {
+      padding: 28px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .social-proof-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 1.5px;
+    }
+    .proof-stats {
+      display: flex;
+      justify-content: space-evenly;
+      margin-top: 20px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .proof-stat { text-align: center; }
+    .proof-stat svg { color: var(--teal); margin: 0 auto 8px; }
+    .proof-stat .big {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .proof-stat .label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* ── PAIN POINTS ──────────────────────────── */
+    .pain-points {
+      padding: 56px 24px;
+      background: #fff;
+    }
+    .pain-points .inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .pain-points .badge {
+      background: rgba(15,27,45,0.06);
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+    }
+    .pain-points .section-title { margin-top: 20px; color: var(--navy); }
+    .pain-points .section-sub { margin-top: 8px; }
+    .pain-list { margin-top: 32px; text-align: left; }
+    .pain-item {
+      display: flex;
+      align-items: center;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .pain-item .quote-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      color: rgba(232,145,58,0.6);
+      margin-right: 12px;
+    }
+    .pain-item span {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    /* ── OUTCOMES ──────────────────────────────── */
+    .outcomes {
+      padding: 56px 24px;
+      background: linear-gradient(180deg, var(--navy), rgba(30,58,95,0.95));
+    }
+    .outcomes .inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .outcomes .badge {
+      background: rgba(42,191,191,0.15);
+      color: var(--teal);
+      border: 1px solid rgba(42,191,191,0.3);
+    }
+    .outcomes .section-title { margin-top: 20px; color: #fff; }
+    .outcomes .section-sub { margin-top: 8px; color: rgba(255,255,255,0.65); }
+    .outcomes-list { margin-top: 36px; text-align: left; }
+    .outcome-card {
+      display: flex;
+      align-items: flex-start;
+      padding: 20px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .outcome-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(42,191,191,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 16px;
+    }
+    .outcome-icon svg { color: var(--teal); }
+    .outcome-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .outcome-card p {
+      margin-top: 4px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    /* ── FEATURE BUCKETS ──────────────────────── */
+    .features {
+      padding: 56px 24px;
+      background: #fff;
+    }
+    .features .inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .features .badge {
+      background: rgba(232,145,58,0.1);
+      color: var(--amber);
+      letter-spacing: 1.5px;
+    }
+    .features .section-title { margin-top: 20px; color: var(--navy); }
+    .features .section-sub { margin-top: 8px; }
+    .buckets { margin-top: 36px; text-align: left; }
+    .bucket-card {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.2s;
+    }
+    .bucket-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .bucket-header { display: flex; align-items: center; margin-bottom: 16px; }
+    .bucket-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 14px;
+    }
+    .bucket-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .bucket-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .bucket-item .check {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      margin-right: 10px;
+    }
+    .bucket-item span {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ── PRICING ──────────────────────────────── */
+    .pricing {
+      padding: 56px 24px;
+      background: var(--surface);
+    }
+    .pricing .inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .pricing .badge {
+      background: rgba(15,27,45,0.06);
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+    }
+    .pricing .section-title { margin-top: 20px; color: var(--navy); }
+    .pricing .section-sub { margin-top: 8px; }
+    .pricing-cards { margin-top: 36px; }
+    .pricing-card {
+      text-align: left;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .pricing-card.highlighted {
+      background: var(--navy);
+      border: 2px solid var(--growth-amber);
+      box-shadow: 0 8px 24px rgba(232,145,58,0.2);
+    }
+    .most-popular {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #fff;
+      background: var(--growth-amber);
+      margin-bottom: 12px;
+    }
+    .pricing-card .tier {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .pricing-card .tagline {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .pricing-card .price-row {
+      display: flex;
+      align-items: flex-end;
+      margin-top: 16px;
+    }
+    .pricing-card .price {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .pricing-card .per-mo {
+      font-size: 14px;
+      padding-bottom: 4px;
+      margin-left: 4px;
+    }
+    .pricing-card .feature-list { margin-top: 20px; }
+    .pricing-card .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pricing-card .feature-item .check-icon {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      margin-right: 10px;
+    }
+    .pricing-card .feature-item span {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .pricing-card .btn { margin-top: 16px; font-size: 15px; }
+
+    /* default (light) card text */
+    .pricing-card .tier { color: var(--navy); }
+    .pricing-card .tagline { color: var(--text-secondary); }
+    .pricing-card .price { color: var(--navy); }
+    .pricing-card .per-mo { color: var(--text-muted); }
+    .pricing-card .feature-item span { color: var(--text-primary); }
+
+    /* highlighted (dark) card text */
+    .pricing-card.highlighted .tier { color: #fff; }
+    .pricing-card.highlighted .tagline { color: rgba(255,255,255,0.6); }
+    .pricing-card.highlighted .price { color: #fff; }
+    .pricing-card.highlighted .per-mo { color: rgba(255,255,255,0.5); }
+    .pricing-card.highlighted .feature-item span { color: rgba(255,255,255,0.8); }
+
+    /* Add-on callouts */
+    .addon-cards { margin-top: 32px; }
+    .addon-card {
+      text-align: left;
+      width: 100%;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .addon-card .addon-header { display: flex; align-items: center; }
+    .addon-card .addon-header svg { margin-right: 10px; flex-shrink: 0; }
+    .addon-card .addon-header h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .addon-card p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ── FAQ ──────────────────────────────────── */
+    .faq {
+      padding: 56px 24px;
+      background: #fff;
+    }
+    .faq .inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .faq .badge {
+      background: rgba(15,27,45,0.06);
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+    }
+    .faq .section-title { margin-top: 20px; color: var(--navy); }
+    .faq-list { margin-top: 32px; text-align: left; }
+    .faq-item {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .faq-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .faq-item p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── FINAL CTA ────────────────────────────── */
+    .final-cta {
+      padding: 56px 24px;
+      background: linear-gradient(180deg, var(--navy), var(--slate));
+      text-align: center;
+    }
+    .final-cta .inner { max-width: 640px; margin: 0 auto; }
+    .final-cta h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .final-cta p {
+      margin-top: 16px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .final-cta .buttons { margin-top: 32px; }
+    .final-cta .buttons .btn + .btn { margin-top: 12px; }
+    .final-cta .trust {
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── FOOTER ───────────────────────────────── */
+    .footer {
+      padding: 32px 24px;
+      background: var(--footer-bg);
+    }
+    .footer .inner { max-width: 640px; margin: 0 auto; }
+    .footer-brand { display: flex; align-items: center; }
+    .footer-logo {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--amber), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .footer-name {
+      margin-left: 8px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .footer-desc {
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+    }
+    .footer hr {
+      margin: 24px 0 16px;
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── Desktop widening ─────────────────────── */
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 52px; }
+      .section-title { font-size: 34px; }
+      .hero-buttons { display: flex; gap: 12px; }
+      .hero-buttons .btn + .btn { margin-top: 0; }
+      .hero-buttons .btn { width: auto; flex: 1; }
+      .final-cta h2 { font-size: 38px; }
+      .final-cta .buttons { display: flex; gap: 12px; }
+      .final-cta .buttons .btn + .btn { margin-top: 0; }
+      .final-cta .buttons .btn { width: auto; flex: 1; }
+      .proof-stats { gap: 48px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav">
+    <div class="nav-logo">E</div>
+    <div class="nav-brand">EdgeGo</div>
+    <div class="nav-spacer"></div>
+    <button class="btn-outline-dark">Log In</button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">GO-TO-MARKET OS</span>
+      <h1>Go-to-market,<br>handled.</h1>
+      <p>EdgeGo is a sales + service system that captures leads, automates follow-up, and keeps your pipeline moving.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary">Start Free <span class="arrow">&rarr;</span></button>
+        <button class="btn btn-outline">Book a Demo</button>
+      </div>
+      <div class="hero-trust">No credit card required&ensp;&bull;&ensp;Setup in minutes</div>
+    </div>
+  </section>
+
+  <!-- ═══ SOCIAL PROOF ═══ -->
+  <section class="social-proof">
+    <div class="social-proof-label">BUILT FOR RELATIONSHIP-DRIVEN BUSINESSES</div>
+    <div class="proof-stats">
+      <div class="proof-stat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <div class="big">Faster</div>
+        <div class="label">Response<br>Times</div>
+      </div>
+      <div class="proof-stat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <div class="big">Fewer</div>
+        <div class="label">Missed<br>Leads</div>
+      </div>
+      <div class="proof-stat">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="big">More</div>
+        <div class="label">Booked<br>Calls</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PAIN POINTS ═══ -->
+  <section class="pain-points">
+    <div class="inner">
+      <span class="badge">THE PROBLEM</span>
+      <h2 class="section-title">Sound familiar?</h2>
+      <p class="section-sub">Most operators don't need more features—they need a packaged operating system.</p>
+      <div class="pain-list">
+        <div class="pain-item">
+          <svg class="quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.58 8.22C5.77 6.89 7.46 6 9.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H9.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5zM14.58 8.22C15.77 6.89 17.46 6 19.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H19.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5z"/></svg>
+          <span>"Leads slip through the cracks."</span>
+        </div>
+        <div class="pain-item">
+          <svg class="quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.58 8.22C5.77 6.89 7.46 6 9.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H9.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5zM14.58 8.22C15.77 6.89 17.46 6 19.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H19.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5z"/></svg>
+          <span>"I'm inconsistent on follow-up."</span>
+        </div>
+        <div class="pain-item">
+          <svg class="quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.58 8.22C5.77 6.89 7.46 6 9.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H9.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5zM14.58 8.22C15.77 6.89 17.46 6 19.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H19.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5z"/></svg>
+          <span>"I don't know what stage deals are in."</span>
+        </div>
+        <div class="pain-item">
+          <svg class="quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.58 8.22C5.77 6.89 7.46 6 9.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H9.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5zM14.58 8.22C15.77 6.89 17.46 6 19.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H19.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5z"/></svg>
+          <span>"My calendar is a mess."</span>
+        </div>
+        <div class="pain-item">
+          <svg class="quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.58 8.22C5.77 6.89 7.46 6 9.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H9.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5zM14.58 8.22C15.77 6.89 17.46 6 19.5 6c2.76 0 5 2.24 5 5 0 4.17-3.58 7.5-7 9l-1-1.5c2.37-1.37 4.2-3.33 4.5-5.5H19.5c-1.38 0-2.5-1.12-2.5-2.5 0-.56.18-1.08.5-1.5z"/></svg>
+          <span>"I need a real system, not more apps."</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ OUTCOMES ═══ -->
+  <section class="outcomes">
+    <div class="inner">
+      <span class="badge">WHAT YOU GET</span>
+      <h2 class="section-title">Five pillars.<br>One system.</h2>
+      <p class="section-sub">Everything a relationship-driven business needs to grow—without juggling five tools.</p>
+      <div class="outcomes-list">
+
+        <div class="outcome-card">
+          <div class="outcome-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </div>
+          <div>
+            <h3>Lead Capture Everywhere</h3>
+            <p>Forms, landing pages, chat, inbound routing—capture every opportunity.</p>
+          </div>
+        </div>
+
+        <div class="outcome-card">
+          <div class="outcome-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg>
+          </div>
+          <div>
+            <h3>Follow-Up Runs Automatically</h3>
+            <p>Text + email sequences, reminders, and nurture—without lifting a finger.</p>
+          </div>
+        </div>
+
+        <div class="outcome-card">
+          <div class="outcome-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Pipeline You Can See</h3>
+            <p>Stages, tasks, notes, and accountability in one clear view.</p>
+          </div>
+        </div>
+
+        <div class="outcome-card">
+          <div class="outcome-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Appointments Without Back-and-Forth</h3>
+            <p>Calendars, confirmations, and reschedules that just work.</p>
+          </div>
+        </div>
+
+        <div class="outcome-card">
+          <div class="outcome-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <div>
+            <h3>Consistent Customer Experience</h3>
+            <p>Review requests, reactivation campaigns, and retention on autopilot.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURE BUCKETS ═══ -->
+  <section class="features">
+    <div class="inner">
+      <span class="badge">THE SYSTEM</span>
+      <h2 class="section-title">One platform.<br>Five engines.</h2>
+      <p class="section-sub">Operational discipline packaged into a usable system.</p>
+      <div class="buckets">
+
+        <!-- Capture -->
+        <div class="bucket-card" style="box-shadow: 0 4px 12px rgba(59,130,246,0.08);">
+          <div class="bucket-header">
+            <div class="bucket-icon" style="background: rgba(59,130,246,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h8"/><path d="M4 18V6a2 2 0 0 1 2-2h8.5L20 9.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 2v6h6"/></svg>
+            </div>
+            <h3>Capture</h3>
+          </div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Forms &amp; landing pages</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Live chat widget</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Inbound routing</span></div>
+        </div>
+
+        <!-- Follow-Up -->
+        <div class="bucket-card" style="box-shadow: 0 4px 12px rgba(232,145,58,0.08);">
+          <div class="bucket-header">
+            <div class="bucket-icon" style="background: rgba(232,145,58,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <h3>Follow-Up</h3>
+          </div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#E8913A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>SMS + email sequences</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#E8913A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Smart reminders</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#E8913A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Nurture campaigns</span></div>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="bucket-card" style="box-shadow: 0 4px 12px rgba(139,92,246,0.08);">
+          <div class="bucket-header">
+            <div class="bucket-icon" style="background: rgba(139,92,246,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3>Pipeline</h3>
+          </div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Deal stages &amp; tasks</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Notes &amp; activity log</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Team accountability</span></div>
+        </div>
+
+        <!-- Booking -->
+        <div class="bucket-card" style="box-shadow: 0 4px 12px rgba(42,191,191,0.08);">
+          <div class="bucket-header">
+            <div class="bucket-icon" style="background: rgba(42,191,191,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#2ABFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </div>
+            <h3>Booking</h3>
+          </div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#2ABFBF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Online scheduling</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#2ABFBF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Auto confirmations</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#2ABFBF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Reschedule handling</span></div>
+        </div>
+
+        <!-- Reputation -->
+        <div class="bucket-card" style="box-shadow: 0 4px 12px rgba(245,158,11,0.08);">
+          <div class="bucket-header">
+            <div class="bucket-icon" style="background: rgba(245,158,11,0.1);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#F59E0B" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <h3>Reputation</h3>
+          </div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Review requests</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Reactivation campaigns</span></div>
+          <div class="bucket-item"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Retention workflows</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRICING ═══ -->
+  <section class="pricing">
+    <div class="inner">
+      <span class="badge">PRICING</span>
+      <h2 class="section-title">Pick the plan<br>that fits your stage.</h2>
+      <p class="section-sub">All plans include the core EdgeGo platform. Upgrade as you grow.</p>
+
+      <div class="pricing-cards">
+
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="tier">Starter</div>
+          <div class="tagline">System basics</div>
+          <div class="price-row">
+            <span class="price">$97</span><span class="per-mo">/mo</span>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Pipeline management</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Lead capture forms</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Basic email sequences</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Calendar booking</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(59,130,246,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Contact management</span></div>
+          </div>
+          <button class="btn btn-navy">Start with Starter</button>
+        </div>
+
+        <!-- Growth (highlighted) -->
+        <div class="pricing-card highlighted">
+          <div class="most-popular">MOST POPULAR</div>
+          <div class="tier">Growth</div>
+          <div class="tagline">Automation + campaigns</div>
+          <div class="price-row">
+            <span class="price">$197</span><span class="per-mo">/mo</span>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(232,145,58,0.25)"/><polyline points="8 12 11 15 16 9" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Everything in Starter</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(232,145,58,0.25)"/><polyline points="8 12 11 15 16 9" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>SMS + email automation</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(232,145,58,0.25)"/><polyline points="8 12 11 15 16 9" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Multi-step campaigns</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(232,145,58,0.25)"/><polyline points="8 12 11 15 16 9" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Review request workflows</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(232,145,58,0.25)"/><polyline points="8 12 11 15 16 9" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Reactivation sequences</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(232,145,58,0.25)"/><polyline points="8 12 11 15 16 9" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Reporting dashboard</span></div>
+          </div>
+          <button class="btn" style="background: var(--growth-amber); color: #fff;">Start with Growth</button>
+        </div>
+
+        <!-- Scale -->
+        <div class="pricing-card">
+          <div class="tier">Scale</div>
+          <div class="tagline">Team workflows + advanced ops</div>
+          <div class="price-row">
+            <span class="price">$297</span><span class="per-mo">/mo</span>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(14,165,233,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Everything in Growth</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(14,165,233,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Team permissions &amp; seats</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(14,165,233,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Advanced pipeline rules</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(14,165,233,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Custom workflow builder</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(14,165,233,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Priority support</span></div>
+            <div class="feature-item"><svg class="check-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(14,165,233,0.15)"/><polyline points="8 12 11 15 16 9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Dedicated onboarding</span></div>
+          </div>
+          <button class="btn btn-navy">Start with Scale</button>
+        </div>
+
+      </div>
+
+      <!-- Add-on callouts -->
+      <div class="addon-cards">
+        <div class="addon-card" style="border-color: rgba(232,145,58,0.3);">
+          <div class="addon-header">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="#E8913A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            <h4>Activation</h4>
+          </div>
+          <p>One-time implementation to get your system configured, workflows built, and pipeline live. Recommended for serious buyers.</p>
+        </div>
+
+        <div class="addon-card" style="border-color: rgba(42,191,191,0.3);">
+          <div class="addon-header">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="#2ABFBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0z"/></svg>
+            <h4>Managed Ops (EdgeIntel)</h4>
+          </div>
+          <p>Premium service wrapper—we run your campaigns, optimize your workflows, and manage your go-to-market operations.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="faq">
+    <div class="inner">
+      <span class="badge">FAQ</span>
+      <h2 class="section-title">Questions we hear<br>(and honest answers).</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>I already have tools.</h3>
+          <p>EdgeGo isn't "another tool." It's the system that connects your pipeline and follow-up so leads don't fall through.</p>
+        </div>
+        <div class="faq-item">
+          <h3>I'm not techy.</h3>
+          <p>That's why it's packaged. You're not building from scratch—we set it up as a working system.</p>
+        </div>
+        <div class="faq-item">
+          <h3>I can do this myself.</h3>
+          <p>You can. The question is: do you want this living in your head... or running automatically every day?</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why pay monthly?</h3>
+          <p>Because growth is operational. EdgeGo is the infrastructure that keeps your go-to-market running consistently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FINAL CTA ═══ -->
+  <section class="final-cta">
+    <div class="inner">
+      <h2>Where relationships<br>turn into revenue.</h2>
+      <p>Built from real go-to-market work: sales execution, operations discipline, and relationship-first growth—packaged into one system.</p>
+      <div class="buttons">
+        <button class="btn btn-primary">Start Free Today <span class="arrow">&rarr;</span></button>
+        <button class="btn btn-outline">Book a Demo</button>
+      </div>
+      <div class="trust">No credit card required&ensp;&bull;&ensp;Cancel anytime</div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="inner">
+      <div class="footer-brand">
+        <div class="footer-logo">E</div>
+        <div class="footer-name">EdgeGo</div>
+      </div>
+      <p class="footer-desc">Go-to-Market OS — A sales + service system that captures leads, automates follow-up, and keeps your pipeline moving.</p>
+      <hr>
+      <div class="footer-copy">&copy; 2026 EdgeGo. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
