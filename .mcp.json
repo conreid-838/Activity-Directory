@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "obsidian-mcp-tools": {
+      "command": ".mcp/obsidian-mcp-tools/packages/mcp-server/dist/mcp-server",
+      "env": {
+        "OBSIDIAN_API_KEY": ""
+      }
+    }
+  }
+}
